@@ -1,12 +1,12 @@
 :root {
-  --cream: #222b24;
-  --paper: #171d19;
-  --green: #d3aa70;
-  --green-dark: #eee2cb;
-  --orange: #d8895d;
-  --ink: #eee8dc;
-  --muted: #b6b3a8;
-  --line: #3a443c;
+  --cream: #203126;
+  --paper: #151e18;
+  --green: #78ae7e;
+  --green-dark: #f0e9dc;
+  --orange: #d45d58;
+  --ink: #f0e9dc;
+  --muted: #bdc5b9;
+  --line: #37483b;
 }
 
 * { box-sizing: border-box; }
@@ -27,8 +27,8 @@ a { color: inherit; text-decoration: none; }
   padding: 0 7%;
   display: flex;
   align-items: center;
-  border-bottom: 1px solid var(--line);
-  background: rgba(23, 29, 25, 0.96);
+  border-bottom: 1px solid rgba(212, 93, 88, 0.45);
+  background: rgba(21, 30, 24, 0.97);
   position: sticky;
   top: 0;
   z-index: 20;
@@ -154,7 +154,10 @@ a { color: inherit; text-decoration: none; }
   min-height: 610px;
   display: grid;
   grid-template-columns: 48% 52%;
-  background: var(--cream);
+  background:
+    radial-gradient(circle, rgba(240, 233, 220, 0.24) 1px, transparent 1.8px) 20px 24px / 86px 86px,
+    radial-gradient(circle, rgba(240, 233, 220, 0.16) 1px, transparent 1.8px) 56px 60px / 112px 112px,
+    var(--cream);
   overflow: hidden;
 }
 
@@ -209,7 +212,7 @@ a { color: inherit; text-decoration: none; }
   border-radius: 2px;
   transition: 0.2s;
 }
-.primary-button:hover { background: #e4c28e; transform: translateY(-2px); }
+.primary-button:hover { background: #9bc99d; transform: translateY(-2px); }
 
 .hero-image-wrap {
   position: relative;
@@ -225,7 +228,8 @@ a { color: inherit; text-decoration: none; }
   width: 520px;
   height: 520px;
   border-radius: 50%;
-  background: #394438;
+  background: #294a34;
+  border: 5px solid rgba(120, 174, 126, 0.32);
   right: 5%;
   bottom: -190px;
   opacity: 0.65;
@@ -238,8 +242,30 @@ a { color: inherit; text-decoration: none; }
   right: 8%;
   top: 40px;
   border-radius: 50%;
-  background: #9e7547;
+  background: radial-gradient(circle at 35% 35%, #e7836d, #b94346 72%);
+  box-shadow: 0 0 35px rgba(212, 93, 88, 0.22);
   opacity: 0.8;
+}
+
+.sun::before,
+.sun::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+}
+.sun::before {
+  top: -40px;
+  height: 44px;
+  border-left: 2px solid #c8ad72;
+}
+.sun::after {
+  top: 0;
+  width: 28px;
+  height: 14px;
+  border: 2px solid #c8ad72;
+  border-radius: 4px;
+  background: #d45d58;
+  transform: translateX(-50%);
 }
 
 .hero-image {
@@ -310,7 +336,8 @@ a { color: inherit; text-decoration: none; }
 
 .products {
   padding: 95px 10% 110px;
-  background: #1b221d;
+  background: #19271e;
+  border-top: 1px solid rgba(212, 93, 88, 0.22);
 }
 
 .section-heading {
@@ -333,7 +360,7 @@ a { color: inherit; text-decoration: none; }
 .product-image {
   height: 310px;
   overflow: hidden;
-  background: #2b342d;
+  background: #26372b;
   position: relative;
 }
 .product-image img {
@@ -387,29 +414,29 @@ a { color: inherit; text-decoration: none; }
   min-height: 390px;
   display: grid;
   grid-template-columns: 52% 48%;
-  background: #111713;
+  background: #101a14;
   color: white;
 }
 .visit-map {
   position: relative;
   overflow: hidden;
   background:
-    linear-gradient(35deg, transparent 49.5%, rgba(255,255,255,.08) 50%, transparent 50.5%) 0 0/100px 100px,
-    #252e28;
+    linear-gradient(35deg, transparent 49.5%, rgba(240,233,220,.08) 50%, transparent 50.5%) 0 0/100px 100px,
+    #1c3023;
 }
 .visit-map::before,
 .visit-map::after {
   content: "";
   position: absolute;
   border-radius: 50%;
-  background: #354139;
+  background: #294a34;
 }
 .visit-map::before { width: 170px; height: 170px; left: 10%; top: -50px; }
 .visit-map::after { width: 230px; height: 230px; right: 8%; bottom: -120px; }
 
 .map-road {
   position: absolute;
-  background: rgba(211, 170, 112, 0.36);
+  background: rgba(212, 93, 88, 0.28);
   z-index: 2;
 }
 .road-one { width: 120%; height: 35px; left: -10%; top: 58%; transform: rotate(-14deg); }
@@ -424,7 +451,7 @@ a { color: inherit; text-decoration: none; }
   border-radius: 50% 50% 50% 0;
   background: var(--orange);
   transform: rotate(-45deg);
-  box-shadow: 0 12px 20px rgba(0,0,0,.35);
+  box-shadow: 0 12px 20px rgba(0,0,0,.35), 0 0 24px rgba(212,93,88,.18);
 }
 .map-pin span {
   position: absolute;
@@ -447,7 +474,7 @@ a { color: inherit; text-decoration: none; }
   border-bottom: 1px solid rgba(255,255,255,.12);
   font-size: 13px;
 }
-.visit dt { color: #bdcbbc; }
+.visit dt { color: #c4d2c4; }
 .visit dd { margin: 0; }
 .primary-button.outline {
   min-width: 160px;
